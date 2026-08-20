@@ -1,15 +1,20 @@
-import { ScrollView, StyleSheet, Text } from "react-native";
+import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import places from "../../src/data/places.json";
+import { useFavourites } from "../../src/context/FavouritesContext";
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams();
+
+  const { toggleFavourite, isFavourite } = useFavourites();
 
   const place = places.find((item) => item.id === id);
 
   if (!place) {
     return <Text>Place not found</Text>;
   }
+
+  const favourite = isFavourite(place.id);
 
   return (
     <>
@@ -47,6 +52,15 @@ export default function PlaceDetails() {
             • {highlight}
           </Text>
         ))}
+
+        <Pressable
+          style={styles.favouriteButton}
+          onPress={() => toggleFavourite(place.id)}
+        >
+          <Text style={styles.favouriteButtonText}>
+            {favourite ? "Remove from Favourites" : "Add to Favourites"}
+          </Text>
+        </Pressable>
       </ScrollView>
     </>
   );
@@ -70,5 +84,16 @@ const styles = StyleSheet.create({
   text: {
     fontSize: 16,
     lineHeight: 24,
+  },
+  favouriteButton: {
+    marginTop: 30,
+    padding: 15,
+    borderWidth: 1,
+    borderRadius: 8,
+    alignItems: "center",
+  },
+  favouriteButtonText: {
+    fontSize: 16,
+    fontWeight: "bold",
   },
 });
