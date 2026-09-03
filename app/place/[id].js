@@ -1,4 +1,10 @@
-import { Pressable, ScrollView, StyleSheet, Text } from "react-native";
+import {
+  Image,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  Text,
+} from "react-native";
 import { Stack, useLocalSearchParams } from "expo-router";
 import places from "../../src/data/places.json";
 import { useFavourites } from "../../src/context/FavouritesContext";
@@ -25,6 +31,8 @@ export default function PlaceDetails() {
       />
 
       <ScrollView contentContainerStyle={styles.container}>
+        <Image source={{ uri: place.image }} style={styles.image} />
+
         <Text style={styles.name}>{place.name}</Text>
 
         <Text style={styles.label}>State</Text>
@@ -70,6 +78,12 @@ const styles = StyleSheet.create({
   container: {
     padding: 20,
   },
+  image: {
+    width: "100%",
+    height: 220,
+    borderRadius: 12,
+    marginBottom: 20,
+  },
   name: {
     fontSize: 28,
     fontWeight: "bold",
@@ -87,6 +101,7 @@ const styles = StyleSheet.create({
   },
   favouriteButton: {
     marginTop: 30,
+    marginBottom: 20,
     padding: 15,
     borderWidth: 1,
     borderRadius: 8,
