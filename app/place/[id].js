@@ -8,16 +8,32 @@ import {
 import { Stack, useLocalSearchParams } from "expo-router";
 import places from "../../src/data/places.json";
 import { useFavourites } from "../../src/context/FavouritesContext";
+import { useTheme } from "../../src/context/ThemeContext";
 
 export default function PlaceDetails() {
   const { id } = useLocalSearchParams();
+  const { darkMode } = useTheme();
+
+  const theme = darkMode
+  ? {
+      background: "#121212",
+      text: "#ffffff",
+      card: "#1e1e1e",
+      border: "#555555",
+    }
+  : {
+      background: "#ffffff",
+      text: "#000000",
+      card: "#ffffff",
+      border: "#cccccc",
+    };
 
   const { toggleFavourite, isFavourite } = useFavourites();
 
   const place = places.find((item) => item.id === id);
 
   if (!place) {
-    return <Text>Place not found</Text>;
+    return <Text style={{ color: theme.text }}>Place not found</Text>;
   }
 
   const favourite = isFavourite(place.id);
@@ -27,45 +43,54 @@ export default function PlaceDetails() {
       <Stack.Screen
         options={{
           title: place.name,
+          headerStyle: {
+            backgroundColor: theme.card,
+          },
+          headerTintColor: theme.text,
         }}
       />
 
-      <ScrollView contentContainerStyle={styles.container}>
+      <ScrollView contentContainerStyle={[styles.container, { backgroundColor: theme.background }]}>
         <Image source={{ uri: place.image }} style={styles.image} />
 
-        <Text style={styles.name}>{place.name}</Text>
+        <Text style={[styles.name, { color: theme.text }]}>{place.name}</Text>
 
-        <Text style={styles.label}>State</Text>
-        <Text style={styles.text}>{place.state}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>State</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.state}</Text>
 
-        <Text style={styles.label}>Category</Text>
-        <Text style={styles.text}>{place.category}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Category</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.category}</Text>
 
-        <Text style={styles.label}>Rating</Text>
-        <Text style={styles.text}>{place.rating}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Rating</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.rating}</Text>
 
-        <Text style={styles.label}>Best Time to Visit</Text>
-        <Text style={styles.text}>{place.bestTime}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Best Time to Visit</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.bestTime}</Text>
 
-        <Text style={styles.label}>Tagline</Text>
-        <Text style={styles.text}>{place.tagline}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Tagline</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.tagline}</Text>
 
-        <Text style={styles.label}>About</Text>
-        <Text style={styles.text}>{place.about}</Text>
+        <Text style={[styles.label, { color: theme.text }]}>About</Text>
+        <Text style={[styles.text, { color: theme.text }]}>{place.about}</Text>
 
-        <Text style={styles.label}>Highlights</Text>
+        <Text style={[styles.label, { color: theme.text }]}>Highlights</Text>
 
         {place.highlights.map((highlight, index) => (
-          <Text key={index} style={styles.text}>
+          <Text key={index} style={[styles.text, { color: theme.text }]}>
             • {highlight}
           </Text>
         ))}
 
         <Pressable
-          style={styles.favouriteButton}
+          style={[styles.favouriteButton,
+            {
+              backgroundColor: theme.card,
+              borderColor: theme.border,
+            }
+          ]}
           onPress={() => toggleFavourite(place.id)}
         >
-          <Text style={styles.favouriteButtonText}>
+          <Text style={[styles.favouriteButtonText, { color: theme.text }]}>
             {favourite ? "Remove from Favourites" : "Add to Favourites"}
           </Text>
         </Pressable>
